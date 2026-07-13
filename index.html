@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Node.js & Express Presentation</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #162033;
+        --muted: #5b6475;
+        --paper: #f7f7fb;
+        --panel: #ffffff;
+        --green: #45a557;
+        --blue: #2563eb;
+        --line: #d9deea;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+      }
+
+      main {
+        scroll-snap-type: y mandatory;
+        height: 100vh;
+        overflow-y: auto;
+      }
+
+      section {
+        min-height: 100vh;
+        scroll-snap-align: start;
+        display: grid;
+        align-items: center;
+        padding: 7vh 8vw;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .slide {
+        max-width: 1100px;
+      }
+
+      .eyebrow {
+        color: var(--green);
+        font-weight: 750;
+        text-transform: uppercase;
+        letter-spacing: 0;
+        font-size: 0.9rem;
+        margin: 0 0 1rem;
+      }
+
+      h1,
+      h2 {
+        margin: 0;
+        line-height: 1.05;
+        letter-spacing: 0;
+      }
+
+      h1 {
+        font-size: clamp(3rem, 7vw, 6.6rem);
+        max-width: 980px;
+      }
+
+      h2 {
+        font-size: clamp(2.2rem, 5vw, 4.5rem);
+      }
+
+      p {
+        color: var(--muted);
+        font-size: clamp(1.1rem, 2vw, 1.55rem);
+        line-height: 1.55;
+        max-width: 850px;
+      }
+
+      ul {
+        display: grid;
+        gap: 1rem;
+        padding: 0;
+        margin: 2rem 0 0;
+        list-style: none;
+      }
+
+      li {
+        font-size: clamp(1.05rem, 1.75vw, 1.45rem);
+        line-height: 1.45;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-left: 6px solid var(--blue);
+        padding: 1rem 1.1rem;
+        border-radius: 8px;
+      }
+
+      code,
+      pre {
+        font-family: "Cascadia Code", Consolas, monospace;
+      }
+
+      pre {
+        margin-top: 2rem;
+        padding: 1.4rem;
+        background: #111827;
+        color: #f9fafb;
+        border-radius: 8px;
+        overflow: auto;
+        font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+        line-height: 1.55;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(260px, 420px);
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .diagram {
+        display: grid;
+        gap: 0.8rem;
+      }
+
+      .node {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 1rem;
+        font-weight: 750;
+        text-align: center;
+      }
+
+      .arrow {
+        color: var(--muted);
+        text-align: center;
+        font-weight: 750;
+      }
+
+      @media (max-width: 760px) {
+        section {
+          padding: 5vh 6vw;
+        }
+
+        .split {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <div class="slide">
+          <p class="eyebrow">Backend foundations</p>
+          <h1>Node.js & Express</h1>
+          <p>From frontend JavaScript to backend APIs.</p>
+        </div>
+      </section>
+
+      <section>
+        <div class="slide">
+          <p class="eyebrow">Audience</p>
+          <h2>Who This Is For</h2>
+          <ul>
+            <li>Frontend JavaScript learners ready to move into backend development.</li>
+            <li>Students comfortable with HTML, CSS, variables, functions, and arrays.</li>
+            <li>Beginners who want to understand how APIs power modern applications.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <div class="slide">
+          <p class="eyebrow">Motivation</p>
+          <h2>Why Learn Node.js & Express?</h2>
+          <ul>
+            <li>Use one language across the frontend and backend.</li>
+            <li>Build APIs for websites, dashboards, mobile apps, and internal tools.</li>
+            <li>Practice a high-demand full-stack JavaScript skill.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <div class="slide split">
+          <div>
+            <p class="eyebrow">The big picture</p>
+            <h2>JavaScript Left the Browser</h2>
+            <p>Node.js made JavaScript useful on servers, command-line tools, build systems, and APIs. Express made request handling feel simple and teachable.</p>
+          </div>
+          <div class="diagram" aria-label="JavaScript evolution diagram">
+            <div class="node">Browser JavaScript</div>
+            <div class="arrow">↓</div>
+            <div class="node">Node.js Runtime</div>
+            <div class="arrow">↓</div>
+            <div class="node">Express APIs</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="slide">
+          <p class="eyebrow">Core concept</p>
+          <h2>Async JavaScript Matters</h2>
+          <ul>
+            <li>Servers handle many users and requests at the same time.</li>
+            <li>Async code lets Node wait for files, databases, and APIs without blocking the whole server.</li>
+            <li>Promises and <code>async/await</code> are essential backend skills.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <div class="slide">
+          <p class="eyebrow">Backend basics</p>
+          <h2>Request → Route → Response</h2>
+          <ul>
+            <li>A server listens for HTTP requests.</li>
+            <li>Routes decide what code runs for each URL and method.</li>
+            <li>JSON responses let frontends and backends exchange structured data.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <div class="slide">
+          <p class="eyebrow">Express API</p>
+          <h2>Routes and Middleware</h2>
+          <ul>
+            <li>Routes handle paths like <code>GET /health</code> and <code>POST /users</code>.</li>
+            <li>Middleware runs before routes to parse JSON, log requests, or check authentication.</li>
+            <li>Good middleware keeps repeated behavior clean and reusable.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <div class="slide">
+          <p class="eyebrow">Example</p>
+          <h2>Tiny Express Server</h2>
+          <pre><code>import express from "express";
+
+const app = express();
+app.use(express.json());
+
+app.get("/health", (req, res) => {
+  res.json({ ok: true });
+});
+
+app.listen(3000);</code></pre>
+        </div>
+      </section>
+
+      <section>
+        <div class="slide">
+          <p class="eyebrow">Outcome</p>
+          <h2>What You Can Build</h2>
+          <ul>
+            <li>Initialize a Node.js project.</li>
+            <li>Set up a web server from scratch.</li>
+            <li>Create RESTful API endpoints.</li>
+            <li>Use middleware to handle requests.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <div class="slide">
+          <p class="eyebrow">Takeaway</p>
+          <h2>JavaScript Becomes Full Stack</h2>
+          <p>Once you understand the request-response loop, backend development becomes practical: receive a request, run useful code, and return structured data.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
